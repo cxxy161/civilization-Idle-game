@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://deb34bax51n4m"]
+
+[ext_resource type="Script" uid="uid://bgs6riiv75ngm" path="res://游戏/主要ui/camera_2d.gd" id="1_bk2xy"]
+[ext_resource type="Script" uid="uid://bdncm5iavaa6r" path="res://游戏/主要ui/draw_line.gd" id="2_oxr3e"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1do6p"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+script = ExtResource("1_bk2xy")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_1do6p")
+offset_right = 100.0
+offset_bottom = 100.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="draw line" type="Node2D" parent="."]
+script = ExtResource("2_oxr3e")
