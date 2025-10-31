@@ -5,6 +5,7 @@ extends GraphEdit
 
 @onready var menu=get_node("../menu")
 func _on_popup_request(at_position: Vector2) -> void:
+	print("popup at: ", at_position)
 	menu.visible = true
 	menu.set_position(at_position)
 	

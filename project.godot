@@ -11,6 +11,10 @@ config_version=5
 [application]
 
 config/name="城市放置"
-run/main_scene="uid://deb34bax51n4m"
+run/main_scene="uid://bgq57yh4gg18s"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+v="*res://class/var.gd"

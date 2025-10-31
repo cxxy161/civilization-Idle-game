@@ -12,21 +12,33 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="GraphEdit" type="GraphEdit" parent="."]
+z_index = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+snapping_enabled = false
 right_disconnects = true
 zoom = 0.87
 minimap_size = Vector2(240.18494, 160)
-minimap_opacity = 0.735
+show_zoom_label = true
+show_grid_buttons = false
+show_arrange_button = false
 script = ExtResource("1_v11k4")
 
 [node name="menu" parent="." instance=ExtResource("2_0s4wa")]
 visible = false
 layout_mode = 1
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 215.0
+offset_top = 212.0
+offset_right = 255.0
+offset_bottom = 252.0
 
 [connection signal="connection_request" from="GraphEdit" to="GraphEdit" method="_on_connection_request"]
 [connection signal="delete_nodes_request" from="GraphEdit" to="GraphEdit" method="_on_delete_nodes_request"]

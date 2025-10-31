@@ -8,6 +8,7 @@ var startcampos = Vector2.ZERO
 #@onready var backg=get_node("backcolor")
 var move_speed = 600.0
 
+@export var spcontrol:Control
 
 func _ready() -> void:
 	camera.zoom = Vector2(scla, scla)
@@ -18,17 +19,20 @@ func _ready() -> void:
 	# camera.limit_bottom=max_y
 	
 func _input(event: InputEvent) -> void:
+	
 	if event is InputEventMouseButton:
+		if !Rect2(spcontrol.position, spcontrol.size).has_point(event.position):
+			return
 		if event.button_index == 4:
 			startpos = Vector2.ZERO
 			if scla > 10: return
-			scla += 0.05 + scla ** 2 / 100
+			scla += 0.05 + scla ** 2 / 100.0
 			#print(scla)
 			
 		elif event.button_index == 5:
 			startpos = Vector2.ZERO
 			if scla < 0.3: return
-			scla -= 0.05 + scla ** 2 / 100
+			scla -= 0.05 + scla ** 2 / 100.0
 			#print(scla)
 		
 		if event.button_index == 2 || event.button_index == 1:
@@ -41,6 +45,10 @@ func _input(event: InputEvent) -> void:
 				startpos = Vector2.ZERO
 	
 	if isdrap:
+		if !Rect2(spcontrol.position, spcontrol.size).has_point(event.position):
+			isdrap = false
+			startpos = Vector2.ZERO
+			return
 		if startpos != Vector2.ZERO && event is InputEventMouse:
 			var offset = startpos - event.position
 			camera.position = startcampos + offset / (scla)

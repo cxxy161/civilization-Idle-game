@@ -1,21 +1,49 @@
 [gd_scene load_steps=4 format=3 uid="uid://deb34bax51n4m"]
 
 [ext_resource type="Script" uid="uid://bgs6riiv75ngm" path="res://游戏/实时地图/camera_2d.gd" id="1_pra34"]
-[ext_resource type="Script" uid="uid://bdncm5iavaa6r" path="res://垃圾/draw_line.gd" id="2_26oy6"]
+[ext_resource type="PackedScene" uid="uid://bknvc0tkjhup5" path="res://游戏/节点编辑器/编辑器.tscn" id="3_26oy6"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1do6p"]
 
 [node name="Node2D" type="Node2D"]
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." node_paths=PackedStringArray("spcontrol")]
 script = ExtResource("1_pra34")
-
-[node name="ColorRect" type="ColorRect" parent="."]
-material = SubResource("ShaderMaterial_1do6p")
-offset_right = 100.0
-offset_bottom = 100.0
+spcontrol = NodePath("../CanvasLayer/HBoxContainer/HSplitContainer/-")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
-[node name="draw line" type="Node2D" parent="."]
-script = ExtResource("2_26oy6")
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HSplitContainer" type="HSplitContainer" parent="CanvasLayer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="-" type="Control" parent="CanvasLayer/HBoxContainer/HSplitContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Control" parent="CanvasLayer/HBoxContainer/HSplitContainer" instance=ExtResource("3_26oy6")]
+z_index = 1
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="black" type="ColorRect" parent="CanvasLayer/HBoxContainer/HSplitContainer/Control"]
+material = SubResource("ShaderMaterial_1do6p")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.17, 0.178, 0.25, 1)
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0

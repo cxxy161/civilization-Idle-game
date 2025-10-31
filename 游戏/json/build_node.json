@@ -1,0 +1,11 @@
+{
+    "tree":{
+        "name":"Tree",
+        "description":"A tall tree that can be chopped down for wood.",
+        "need":{},
+        "give":{
+            "wood":5
+        },
+        "pay":{}
+    }
+}
